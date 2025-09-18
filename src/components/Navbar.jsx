@@ -1,19 +1,2 @@
-
 import React from 'react'
-export default function Navbar({profile, onBack, onOpenSettings}){
-  return (
-    <header className='nav'>
-      <div className='nav-left'>
-        {onBack && <button className='btn ghost' onClick={onBack}>← Back</button>}
-        <div className='brand'>HypnoChess</div>
-      </div>
-      <div className='nav-right'>
-        <div className='nav-item muted'>Season 1</div>
-        <div className='nav-item'>
-          <div className='avatar-sm' style={{background: profile.avatarColor}}>{profile.name.charAt(0)}</div>
-        </div>
-        <button className='btn ghost' onClick={onOpenSettings}>Settings</button>
-      </div>
-    </header>
-  )
-}
+export default function Navbar({onNavigate, theme, profile, openSettings}){ return (<header className='nav'><div className='nav-left'><div className='brand'>HypnoChess</div><nav className='nav-links'><button onClick={()=>onNavigate('home')}>Home</button><button onClick={()=>onNavigate('play')}>Play</button><button onClick={()=>onNavigate('battlepass')}>Battle Pass</button><button onClick={()=>onNavigate('profile')}>Profile</button><button onClick={()=>onNavigate('settings')}>Settings</button></nav></div><div className='nav-right'><div className='profile-pill'><div className='avatar'>{profile.name.charAt(0)}</div><div className='pinfo'>{profile.name} • {profile.rating}</div></div><button className='btn ghost' onClick={openSettings}>⚙️</button></div></header>)}
